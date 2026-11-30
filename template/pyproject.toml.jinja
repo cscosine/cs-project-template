@@ -30,6 +30,11 @@ dev = [
     "import-linter[ui]>=2.11",
     "types-PyYAML",
     "copier>=9.4",
+{%- if kind == 'project' %}
+    # the clang-tidy of csCMake's target tidy (it takes the one of .venv first): the version the cscosine C++ rules
+    # are measured on
+    "clang-tidy==20.1.0",
+{%- endif %}
     # project: below
 ]
 

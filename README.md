@@ -18,7 +18,8 @@ files: a project's generated workflow is left alone.
 
 Everything else is the same for every kind: C++ formatting (clang-format only touches C++ and JSON files), the C++
 checks (`.clang-tidy`: the checks of the `cs-cpp-rules` skill of cscosine/.github; which findings are errors comes
-from the level of each target, csCMake's `cscmake_checks_*`), CMake
+from the level of each target, csCMake's `cscmake_checks_*`; a project pins clang-tidy in its dev dependencies, the
+one csCMake's target `tidy` takes from `.venv`), CMake
 formatting and checks (the hooks `gersemi-cscmake` and `cscmake-lint` of
 [cs-pre-commit-hooks](https://github.com/cscosine/cs-pre-commit-hooks), `.gersemirc`; they skip a repository without
 CMake files), the Python hooks (they skip a repository without Python files), the csorchestrator workspace ignored
