@@ -16,7 +16,9 @@ pre-commit only), then pre-commit on every file, every hook, as a developer runs
 changes a file (a commit made with `--no-verify`, an edit on github.com). Copier writes only the template's workflow
 files: a project's generated workflow is left alone.
 
-Everything else is the same for every kind: C++ formatting (clang-format only touches C++ and JSON files), CMake
+Everything else is the same for every kind: C++ formatting (clang-format only touches C++ and JSON files), the C++
+checks (`.clang-tidy`: the checks of the `cs-cpp-rules` skill of cscosine/.github; which findings are errors comes
+from the level of each target, csCMake's `cscmake_checks_*`), CMake
 formatting and checks (the hooks `gersemi-cscmake` and `cscmake-lint` of
 [cs-pre-commit-hooks](https://github.com/cscosine/cs-pre-commit-hooks), `.gersemirc`; they skip a repository without
 CMake files), the Python hooks (they skip a repository without Python files), the csorchestrator workspace ignored
@@ -99,7 +101,9 @@ paths.
 Files no hook may touch (the upstream files of a library copied from elsewhere, kept as they are): in
 `.pre-commit-config.yaml`, the top-level `exclude:` between the first `project: begin` / `project: end` markers (a
 regex on the path). For C++ formatting only, a `.clang-format` with `DisableFormat: true` in a folder (clang-format
-takes the nearest one) leaves the C++ files under it unformatted while the other hooks still run.
+takes the nearest one) leaves the C++ files under it unformatted while the other hooks still run. The same for
+clang-tidy: a `.clang-tidy` with `Checks: '-*'` in that folder (clang-tidy and clangd take the nearest one); its
+targets are at level `cscmake_checks_none`, which csCMake's `tidy` target skips anyway.
 
 Change an answer at the same time: `copier update --defaults --data description="..."` (or without `--defaults`, to
 be asked every question again). An answer the template no longer asks stays in `.copier-answers.yml` unused: delete
@@ -118,7 +122,7 @@ One owner per file. A template-owned file is never edited in a repository: chang
 
 | Owner | Files |
 |---|---|
-| Template | `setup.sh` / `setup.ps1`, `open-code.*`, `conftest.py`, `.clang-format`, `.vscode/settings.json`, `.vscode/extensions.json`, `.gersemirc`, `.github/` (`pull_request_template.md`, `release.yml`, `actionlint.yaml`, `workflows/checks.yml`, `workflows/ci.yml` of the tools), `CLAUDE.md`, `.claude/cscosine-rules.md`, `.claude/settings.json`, `LICENSE` |
+| Template | `setup.sh` / `setup.ps1`, `open-code.*`, `conftest.py`, `.clang-format`, `.clang-tidy`, `.vscode/settings.json`, `.vscode/extensions.json`, `.gersemirc`, `.github/` (`pull_request_template.md`, `release.yml`, `actionlint.yaml`, `workflows/checks.yml`, `workflows/ci.yml` of the tools), `CLAUDE.md`, `.claude/cscosine-rules.md`, `.claude/settings.json`, `LICENSE` |
 | Template, with a project part | `.pre-commit-config.yaml`: the project's hooks go between the `project: begin` and `project: end` markers, before the template's final check; `.gitattributes`, `.gitignore`: the project's lines go after the `--- project ---` marker at the end |
 | Mixed | `pyproject.toml`: `[project]` and the tables after `--- project ---` (coverage, import-linter, …) are the project's; `[build-system]` and the tables between the `template` markers are the template's. `README.md` and `AGENTS.md`: the block between `<!-- cs-template:begin -->` and `<!-- cs-template:end -->` (getting started, generated files; the agents' entry point and the list of template-owned files) is the template's, the rest the project's |
 | Template, created once, then the project's | With a new repository only (never added by an update): the `tests/` skeleton (`tests/<name>/test_placeholder.py`) and, for a tool, the package skeleton `src/<name>/__init__.py` |
