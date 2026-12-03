@@ -18,6 +18,10 @@ coverage*.xml
 
 # csorchestrator workspace (checkouts, builds, installs, deploy archives)
 _csw/
+{%- if kind == 'project' %}
+# the developer's own csorchestrator settings and profiles
+cs-workspace.local.toml
+{%- endif %}
 
 # local C++ builds, the developer's own CMake presets
 build/
