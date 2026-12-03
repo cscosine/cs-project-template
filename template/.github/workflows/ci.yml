@@ -68,6 +68,11 @@ jobs:
           cat "$RUNNER_TEMP/constraints-minimum.txt"
         shell: bash
 
+      # The repository's own steps before the install, between the two markers (copier update keeps them): e.g. the
+      # system libraries its tests load, `if: runner.os == 'Linux'` and `sudo apt-get install -y <packages>`.
+      # --- project: begin (this repository's own CI steps, before the install) ---
+      # --- project: end ---
+
       # pwsh, not bash: Git Bash puts Git's usr/bin first on PATH, and its link.exe is found instead of the MSVC one
       - name: Install dependencies
         run: |
