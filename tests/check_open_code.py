@@ -5,7 +5,8 @@
 
 Copies the two scripts (and the README, for its "Working in VS Code" line) into fake repositories made in the scratch
 folder: a project with its own sources (standalone csCMake layout in _csw and in a folder of another name, a venv), a library checked out by its project
-(sibling layout), a repository without csCMake sources, an env layout without its variable. The builds are fake
+(src layout, in <workspace>/src), a fork defining its own setup, a repository without csCMake sources, an env layout
+without its variable. The builds are fake
 CMakeCache.txt files: Ninja Multi-Config (gcc), Ninja single-config with Catch2 (clang), Visual Studio (clang-cl). A
 stub `code` first on the PATH records how VS Code would be opened. Checks the workspace files the scripts write.
 On Linux and macOS: open-code.sh (bash; bash 3.2 on macOS); on Windows: open-code.ps1 with PowerShell 7 and Windows
@@ -78,7 +79,7 @@ def make_repository(
         shutil.copy(rendered / file, repo / file)
     if layout is not None:
         write(repo / "CMakeLists.txt", "cmake_minimum_required(VERSION 3.25)\n")
-        include = {"standalone": f"${{sourceDir}}/{standalone_dir}/csCMake", "env": "$penv{CSCMAKE_ROOT}"}.get(
+        include = {"standalone": f"${{sourceDir}}/{standalone_dir}/src/csCMake", "env": "$penv{CSCMAKE_ROOT}"}.get(
             layout.split("-")[0], "${sourceParentDir}/csCMake"
         )
         write(
@@ -225,7 +226,7 @@ def check_shell(runner: Runner, shell: list[str], scratch: Path, rendered: Path)
     # short build folder names say no compiler: the family of the build does (g++ is gcc)
     root = scratch / "short"
     shutil.rmtree(root, ignore_errors=True)
-    short = make_repository(root / "ws", "short", rendered, "sibling-short", venv=False)
+    short = make_repository(root / "ws" / "src", "short", rendered, "src-short", venv=False)
     short_gcc = root / "ws" / "build" / "v1lgg" / "short"
     fake_cache(short_gcc, short, "/usr/bin/g++", "Ninja Multi-Config", "Debug")
     fake_cache(root / "ws" / "build" / "v1lgc" / "short", short, "/usr/bin/clang++", "Ninja Multi-Config", "Debug")
@@ -234,10 +235,10 @@ def check_shell(runner: Runner, shell: list[str], scratch: Path, rendered: Path)
     code, _ = runner.run(shell, short, "gcc")
     check(code == 0 and (short_gcc / "short.code-workspace").is_file(), "short folder names: the gcc build by family")
 
-    # a library checked out by its project (sibling layout, no venv)
-    root = scratch / "sibling"
+    # a library checked out by its project (src layout, no venv)
+    root = scratch / "src"
     shutil.rmtree(root, ignore_errors=True)
-    lib = make_repository(root / "workspace", "lib", rendered, "sibling", venv=False)
+    lib = make_repository(root / "workspace" / "src", "lib", rendered, "src", venv=False)
     code, output = runner.run(shell, lib)
     check(code != 0 and "No build of lib" in output, "library without a build: exit != 0")
     lib_build = root / "workspace" / "build" / "v1gcc" / "lib"
@@ -254,6 +255,17 @@ def check_shell(runner: Runner, shell: list[str], scratch: Path, rendered: Path)
     fake_cache(other_build, other, "/usr/bin/g++", "Ninja Multi-Config", "Debug")
     code, _ = runner.run(shell, other)
     check(code == 0 and (other_build / "other.code-workspace").is_file(), "standalone: the folder of the include")
+
+    # a fork defines its own setup: it includes csCMake's common setup, not a layout
+    root = scratch / "fork"
+    shutil.rmtree(root, ignore_errors=True)
+    fork = make_repository(root / "workspace" / "src", "fork", rendered, "src", venv=False)
+    common = {"version": 10, "include": ["${sourceParentDir}/csCMake/presets/csCMakeProjectSetup-common.json"]}
+    write(fork / "csCMakeProjectSetup.json", json.dumps(common) + "\n")
+    fork_build = root / "workspace" / "build" / "v1gcc" / "fork"
+    fake_cache(fork_build, fork, "/usr/bin/g++", "Ninja Multi-Config", "Debug")
+    code, _ = runner.run(shell, fork)
+    check(code == 0 and (fork_build / "fork.code-workspace").is_file(), "a fork's own setup: the workspace of src")
 
     # a repository without csCMake sources (a tool, a project without C++ of its own)
     root = scratch / "plain"
