@@ -138,6 +138,13 @@ Generated README sections: the same marker convention (`<!-- <owner>:begin -->` 
 blocks written by a tool, e.g. a releases / variants / dependencies block that csorchestrator fills from the recipe
 (a pre-commit hook, like the TOC of csWiki).
 
+## uv or pip
+
+`setup.sh` / `setup.ps1` install with [uv](https://docs.astral.sh/uv/). Without it they stop before doing anything and say
+why uv, how to install it, and the option to go on with pip, `--pip` (Windows: `-Pip`); `checks.yml` uses that one. The `.venv` is the same, made by Python's `venv`, with pip in it. With uv a package version is on
+the disk once, in uv's cache, and linked in every `.venv` (the cache has to be on the disk of the projects, else it is
+copied); pip copies it in each.
+
 ## csorchestrator switch (`project`)
 
 The template is for csorchestrator 1.0 or newer; a project on 0.1.x stays on the template v1.5.x until it moves.

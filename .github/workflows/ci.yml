@@ -42,6 +42,35 @@ jobs:
         run: python tests/create_project.py ${{ matrix.kind }} "${{ runner.temp }}/hello"
         shell: bash
 
+      # without uv installed: stops and does nothing; with pip; then with uv, the .venv of the checks below
+      - name: Setup with pip (Linux, macOS)
+        if: runner.os != 'Windows' && matrix.kind != 'library'
+        working-directory: ${{ runner.temp }}/hello
+        run: |
+          if ./setup.sh; then echo "no error without uv"; exit 1; fi
+          test ! -e .venv
+          ./setup.sh --pip
+          .venv/bin/pre-commit --version
+          rm -rf .venv
+        shell: bash
+
+      - name: Setup with pip (Windows)
+        if: runner.os == 'Windows' && matrix.kind != 'library'
+        working-directory: ${{ runner.temp }}/hello
+        run: |
+          .\setup.ps1
+          if ($LASTEXITCODE -ne 1 -or (Test-Path .venv)) { throw "no error without uv" }
+          .\setup.ps1 -Pip
+          .\.venv\Scripts\pre-commit.exe --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          deactivate
+          Remove-Item -Recurse -Force .venv
+        shell: pwsh
+
+      - name: Install uv
+        if: matrix.kind != 'library'
+        run: python -m pip install uv
+
       - name: Setup (Linux, macOS)
         if: runner.os != 'Windows' && matrix.kind != 'library'
         working-directory: ${{ runner.temp }}/hello
