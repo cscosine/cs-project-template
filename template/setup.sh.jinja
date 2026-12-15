@@ -65,12 +65,15 @@ python -m pip install -e ".[dev]"
 
 # uninstall first: switching between a tag, a branch and a local clone always takes effect
 python -m pip uninstall --yes csorchestrator
+# its GUI and TUI, for a developer: not in CI, where nobody opens them (Qt is large)
+EXTRAS="[gui,tui]"
+[[ -z "${CI:-}" ]] || EXTRAS=""
 if [[ -d "${CSORCHESTRATOR}" ]]; then
   echo "csorchestrator: local clone ${CSORCHESTRATOR} (editable)"
-  python -m pip install -e "${CSORCHESTRATOR}"
+  python -m pip install -e "${CSORCHESTRATOR}${EXTRAS}"
 else
   echo "csorchestrator: ${CSORCHESTRATOR} from github.com/cscosine/csorchestrator"
-  python -m pip install "csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@${CSORCHESTRATOR}"
+  python -m pip install "csorchestrator${EXTRAS} @ git+https://github.com/cscosine/csorchestrator.git@${CSORCHESTRATOR}"
 fi
 {%- endif %}
 
@@ -81,7 +84,7 @@ echo ""
 echo "Next:"
 echo "  source .venv/bin/activate"
 {%- if kind == 'project' %}
-echo "  python {{ project_name }}_project.py   # downloads the dependencies, builds"
+echo "  csorchestrator --recipe {{ project_name }}_project.py run   # downloads the dependencies, builds (gui: the desktop UI)"
 {%- endif %}
 {%- if kind == 'tool' %}
 echo "  ./open-code.sh   # VS Code with the venv"

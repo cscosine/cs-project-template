@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+{%- for label, arguments in [
+  ('check out everything', ['run', '-p', 'checkout']),
+  ('check out and build', ['run', '-p', 'checkout-build']),
+  ('build', ['run', '-p', 'build']),
+  ('open the GUI', ['gui']),
+] %}
+    {
+      "label": "csorchestrator: {{ label }}",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/csorchestrator",
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/csorchestrator.exe"
+      },
+      "args": [
+        "--recipe",
+        "${workspaceFolder}/{{ project_name }}_project.py",
+        {{ arguments | map('tojson') | join(',\n        ') }}
+      ],
+      "problemMatcher": []
+    }{{ '' if loop.last else ',' }}
+{%- endfor %}
+  ]
+}

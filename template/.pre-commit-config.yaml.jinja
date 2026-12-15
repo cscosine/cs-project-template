@@ -73,7 +73,17 @@ repos:
     hooks:
       - id: actionlint
 
-  # --- project: begin (this repository's own hooks, between the two markers) ---
+{% if kind == 'project' %}  # the GitHub workflow of the recipe and its retry one, at every commit (it takes less than a second): the recipe may
+  # read any file, e.g. its version in pyproject.toml; the venv's csorchestrator (./setup.sh)
+  - repo: local
+    hooks:
+      - id: workflow
+        name: The GitHub workflow and its retry one, regenerated
+        entry: csorchestrator --recipe {{ project_name }}_project.py generate github --check
+        language: system
+        pass_filenames: false
+
+{% endif %}  # --- project: begin (this repository's own hooks, between the two markers) ---
   # --- project: end ---
 
   # the final check, always last (template)

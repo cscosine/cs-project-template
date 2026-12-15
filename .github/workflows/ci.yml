@@ -62,6 +62,26 @@ jobs:
           .venv/bin/python -m pip install pre-commit
         shell: bash
 
+      # a project's workflow, as its developer generates it once: the hook then finds it up to date
+      - name: Generate the workflow (Linux, macOS)
+        if: runner.os != 'Windows' && matrix.kind == 'project'
+        working-directory: ${{ runner.temp }}/hello
+        run: |
+          source .venv/bin/activate
+          csorchestrator --recipe cshelloproject_project.py generate github
+          git add -A
+        shell: bash
+
+      - name: Generate the workflow (Windows)
+        if: runner.os == 'Windows' && matrix.kind == 'project'
+        working-directory: ${{ runner.temp }}/hello
+        run: |
+          .\.venv\Scripts\Activate.ps1
+          csorchestrator --recipe cshelloproject_project.py generate github
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git add -A
+        shell: pwsh
+
       - name: pre-commit and pytest (Linux, macOS)
         if: runner.os != 'Windows'
         working-directory: ${{ runner.temp }}/hello

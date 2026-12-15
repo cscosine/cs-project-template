@@ -21,25 +21,29 @@ source .venv/bin/activate     # Windows: .\.venv\Scripts\Activate.ps1
 pre-commit hooks.
 {%- if kind == 'project' %}
 
-csorchestrator: `setup.sh` installs the pinned version ({{ csorchestrator_version }}). Another one:
+csorchestrator, with its GUI and TUI: `setup.sh` installs the pinned version ({{ csorchestrator_version }}). Another one:
 `./setup.sh --csorchestrator=<tag or branch>`; a local clone, editable: `./setup.sh --csorchestrator=../csorchestrator`
 (Windows: `.\setup.ps1 -CsOrchestrator <...>`).
 
-Run the recipe locally, regenerate the GitHub workflow after changing it:
+The recipe, `{{ project_name }}_project.py`, says what is built and released. It runs here, and the GitHub workflow is
+generated from it (a pre-commit hook does it at every commit):
 
 ```bash
-python {{ project_name }}_project.py
-python {{ project_name }}_project.py generate-github-workflow
+csorchestrator --recipe {{ project_name }}_project.py describe         # its steps and profiles
+csorchestrator --recipe {{ project_name }}_project.py run              # the variants of this machine (--variant gcc: one compiler)
+csorchestrator --recipe {{ project_name }}_project.py gui              # the same from a window (tui: in the terminal)
+csorchestrator --recipe {{ project_name }}_project.py generate github  # the workflow, after a change of the recipe
 ```
+
+In VS Code, "Tasks: Run Task": check out everything, check out and build, build, open the GUI.
 
 Generated files, never edited by hand:
 
 | Path | Made by | |
 |---|---|---|
-| `.github/workflows/{{ project_name }}.yml` | `{{ project_name }}_project.py generate-github-workflow` | Edit the recipe, then regenerate |
-| `csorchestratorsdk/` | csorchestrator, at the same command | The release-manifest helpers the CI runs, without installing csorchestrator |
-| `dependencies/` | csorchestrator, at the same command | The manifests and recipes of the releases this project builds on |
-| `_csw/` *(git-ignored)* | a local run of `{{ project_name }}_project.py` | Sources, builds, installs, deploy archives; delete it to start clean |
+| `.github/workflows/{{ project_name }}.yml` | `generate github` | Edit the recipe, then regenerate |
+| `.github/workflows/{{ project_name }}-retry.yml` | the same command | Runs again the jobs GitHub had no runner for |
+| `_csw/` *(git-ignored)* | a local run | Sources, builds, installs, releases; `csorchestrator --recipe {{ project_name }}_project.py clean all` deletes it |
 {%- endif %}
 
 Checks and tests:
@@ -67,7 +71,7 @@ Once the project that builds {{ project_name }} has built it (csorchestrator), o
 
 `./open-code.sh [filter]` (Windows: `.\open-code.ps1 [filter]`) opens VS Code with the venv active. When the project has
 C++ sources of its own (a `CMakeLists.txt` and a `csCMakeProjectSetup.json`), it attaches the window to one of their
-builds, made by a local run of the recipe (`python {{ project_name }}_project.py`); before the first build it opens a
+builds, made by a local run of the recipe (`csorchestrator --recipe {{ project_name }}_project.py run`); before the first build it opens a
 Python-only window. Without C++ sources it opens the folder.
 {%- endif %}
 The filter is a part of the build folder name or of the compiler (`gcc`, `clang`, `msvc`, `clang-cl`),

@@ -51,12 +51,14 @@ Invoke-Checked python -m pip install -e ".[dev]"
 
 # uninstall first: switching between a tag, a branch and a local clone always takes effect
 Invoke-Checked python -m pip uninstall --yes csorchestrator
+# its GUI and TUI, for a developer: not in CI, where nobody opens them (Qt is large)
+$Extras = if ($env:CI) { "" } else { "[gui,tui]" }
 if (Test-Path -PathType Container $CsOrchestrator) {
     Write-Host "csorchestrator: local clone $CsOrchestrator (editable)"
-    Invoke-Checked python -m pip install -e $CsOrchestrator
+    Invoke-Checked python -m pip install -e "$CsOrchestrator$Extras"
 } else {
     Write-Host "csorchestrator: $CsOrchestrator from github.com/cscosine/csorchestrator"
-    $Spec = "csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@$CsOrchestrator"
+    $Spec = "csorchestrator$Extras @ git+https://github.com/cscosine/csorchestrator.git@$CsOrchestrator"
     Invoke-Checked python -m pip install $Spec
 }
 {%- endif %}
@@ -68,7 +70,7 @@ Write-Host ""
 Write-Host "Next:"
 Write-Host "  .\.venv\Scripts\Activate.ps1"
 {%- if kind == 'project' %}
-Write-Host "  python {{ project_name }}_project.py   # downloads the dependencies, builds"
+Write-Host "  csorchestrator --recipe {{ project_name }}_project.py run   # downloads the dependencies, builds (gui: the desktop UI)"
 {%- endif %}
 {%- if kind == 'tool' %}
 Write-Host "  .\open-code.ps1   # VS Code with the venv"

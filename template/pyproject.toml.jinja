@@ -58,8 +58,8 @@ quote-style = "double"
 
 [tool.mypy]
 mypy_path = "{{ 'src' if kind == 'tool' else './' }}"
-# the csorchestrator workspace
-exclude = "^_csw/"
+# the csorchestrator workspaces, at any depth
+exclude = "(^|/)_csw/"
 python_version = "3.11"
 # strict: no implicit Any, strict optional, unused ignores reported
 strict = true

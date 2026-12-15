@@ -122,9 +122,6 @@ def main() -> int:
             f"--data=project_name={name}",
             f"--data=description=hello world {kind}",
             f"--data=kind={kind}",
-            # csorchestrator: the latest final (its stable branch), not the template's default, which a new
-            # csorchestrator release may only reach in a later template release
-            *(["--data=csorchestrator_version=stable"] if kind == "project" else []),
             str(TEMPLATE),
             str(destination),
         ],

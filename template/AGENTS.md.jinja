@@ -10,8 +10,8 @@ Commands:
 - Setup: `./setup.sh` (Windows: `.\setup.ps1`), then `source .venv/bin/activate` (the pre-commit hooks run in it).
 - Checks: `pre-commit run --all-files`; tests: `pytest` (`--run-all`: every test, as CI).
 {%- if kind == 'project' %}
-- Recipe: `python {{ project_name }}_project.py` (local run), `python {{ project_name }}_project.py generate-github-workflow`
-  after changing it.
+- Recipe: `csorchestrator --recipe {{ project_name }}_project.py describe` (its steps), `run` (the variants of this machine;
+  `-p <profile>`, `--variant gcc`), `generate github` after changing it (a pre-commit hook does it too).
 {%- endif %}
 {%- else %}
 - Checks: `pre-commit run --all-files` (`pre-commit install` once).
@@ -29,8 +29,8 @@ there, then `copier update --defaults`; never edit its parts here):
   `--- project ---`), `README.md` and this file (the
   `cs-template` block).
 {%- if kind == 'project' %}
-- csorchestrator (generated, never edited): `.github/workflows/{{ project_name }}.yml`, `csorchestratorsdk/`,
-  `dependencies/`.
+- csorchestrator (generated, never edited): `.github/workflows/{{ project_name }}.yml` and
+  `.github/workflows/{{ project_name }}-retry.yml`.
 {%- endif %}
 - The project: everything else.
 <!-- cs-template:end -->
