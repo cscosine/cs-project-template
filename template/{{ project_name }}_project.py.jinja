@@ -7,7 +7,7 @@ from csorchestrator.api import {% if csorchestrator_version[:1] != 'v' %}FromGit
 
 VERSION = tomllib.loads((Path(__file__).parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 """The version of the release, the final one: the project's (``pyproject.toml``)."""
-CSCMAKE_REF = "v1.4.0-rc3"
+CSCMAKE_REF = "v1.4.0"
 
 
 def create_recipe() -> Recipe:

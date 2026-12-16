@@ -63,7 +63,7 @@ csorchestrator_version:
   type: str
   help: csorchestrator (1.0 or newer) installed by setup.sh / setup.ps1 by default, a tag or a branch
   # for a new project: the project keeps its answer, moved with `copier update -d csorchestrator_version=<tag>`
-  default: v1.0.0-rc1
+  default: v1.0.0
   when: "{{ kind == 'project' }}"
 
 claude_plugins:
