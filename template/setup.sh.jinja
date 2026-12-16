@@ -114,7 +114,7 @@ echo ""
 echo "Next:"
 echo "  source .venv/bin/activate"
 {%- if kind == 'project' %}
-echo "  csorchestrator --recipe {{ project_name }}_project.py run   # downloads the dependencies, builds (gui: the desktop UI)"
+echo "  csorchestrator run   # downloads the dependencies, builds (gui: the desktop UI)"
 {%- endif %}
 {%- if kind == 'tool' %}
 echo "  ./open-code.sh   # VS Code with the venv"

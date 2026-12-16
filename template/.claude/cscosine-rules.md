@@ -92,7 +92,7 @@ The commands for each case: [CONTRIBUTING.md](https://github.com/cscosine/.githu
   declared by the provider, not repeated by each consumer.
 - One concern, one place: reuse what exists (e.g. OpenMP through csCore `CS_OMP`, written indented like the statement
   it precedes, the macOS deployment target through csCMake) instead of a second mechanism.
-- Generated files are never edited by hand: CI workflows (`csorchestrator --recipe <name>_project.py generate github`),
+- Generated files are never edited by hand: CI workflows (`csorchestrator generate github`),
   presets (`cscmake-generate-presets`). Change the source, regenerate, commit both.
 - The shared files of every repository come from `cs-project-template` (who owns which file: the repository's
   `AGENTS.md`): never edit a template part in a repository; change the template, tag it, `copier update`. Formatting

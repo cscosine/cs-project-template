@@ -10,8 +10,8 @@ Commands:
 - Setup: `./setup.sh` (Windows: `.\setup.ps1`), then `source .venv/bin/activate` (the pre-commit hooks run in it).
 - Checks: `pre-commit run --all-files`; tests: `pytest` (`--run-all`: every test, as CI).
 {%- if kind == 'project' %}
-- Recipe: `csorchestrator --recipe {{ project_name }}_project.py describe` (its steps), `run` (the variants of this machine;
-  `-p <profile>`, `--variant gcc`), `generate github` after changing it (a pre-commit hook does it too).
+- Recipe: `csorchestrator describe` (its steps), `run` (the variants of this machine; `-p <profile>`, `--compiler gcc`),
+  `generate github` after changing it (a pre-commit hook does it too).
 {%- endif %}
 {%- else %}
 - Checks: `pre-commit run --all-files` (`pre-commit install` once).

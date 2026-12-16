@@ -99,7 +99,7 @@ Write-Host ""
 Write-Host "Next:"
 Write-Host "  .\.venv\Scripts\Activate.ps1"
 {%- if kind == 'project' %}
-Write-Host "  csorchestrator --recipe {{ project_name }}_project.py run   # downloads the dependencies, builds (gui: the desktop UI)"
+Write-Host "  csorchestrator run   # downloads the dependencies, builds (gui: the desktop UI)"
 {%- endif %}
 {%- if kind == 'tool' %}
 Write-Host "  .\open-code.ps1   # VS Code with the venv"

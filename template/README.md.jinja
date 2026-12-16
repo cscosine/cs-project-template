@@ -30,10 +30,10 @@ The recipe, `{{ project_name }}_project.py`, says what is built and released. It
 generated from it (a pre-commit hook does it at every commit):
 
 ```bash
-csorchestrator --recipe {{ project_name }}_project.py describe         # its steps and profiles
-csorchestrator --recipe {{ project_name }}_project.py run              # the variants of this machine (--variant gcc: one compiler)
-csorchestrator --recipe {{ project_name }}_project.py gui              # the same from a window (tui: in the terminal)
-csorchestrator --recipe {{ project_name }}_project.py generate github  # the workflow, after a change of the recipe
+csorchestrator describe         # its steps and profiles
+csorchestrator run              # the variants of this machine (--compiler gcc: one compiler)
+csorchestrator gui              # the same from a window (tui: in the terminal)
+csorchestrator generate github  # the workflow, after a change of the recipe
 ```
 
 In VS Code, "Tasks: Run Task": check out everything, check out and build, build, open the GUI.
@@ -44,7 +44,7 @@ Generated files, never edited by hand:
 |---|---|---|
 | `.github/workflows/{{ project_name }}.yml` | `generate github` | Edit the recipe, then regenerate |
 | `.github/workflows/{{ project_name }}-retry.yml` | the same command | Runs again the jobs GitHub had no runner for |
-| `_csw/` *(git-ignored)* | a local run | Sources, builds, installs, releases; `csorchestrator --recipe {{ project_name }}_project.py clean all` deletes it |
+| `_csw/` *(git-ignored)* | a local run | Sources, builds, installs, releases; `csorchestrator clean all` deletes it |
 {%- endif %}
 
 Checks and tests:
@@ -72,7 +72,7 @@ Once the project that builds {{ project_name }} has built it (csorchestrator), o
 
 `./open-code.sh [filter]` (Windows: `.\open-code.ps1 [filter]`) opens VS Code with the venv active. When the project has
 C++ sources of its own (a `CMakeLists.txt` and a `csCMakeProjectSetup.json`), it attaches the window to one of their
-builds, made by a local run of the recipe (`csorchestrator --recipe {{ project_name }}_project.py run`); before the first build it opens a
+builds, made by a local run of the recipe (`csorchestrator run`); before the first build it opens a
 Python-only window. Without C++ sources it opens the folder.
 {%- endif %}
 The filter is a part of the build folder name or of the compiler (`gcc`, `clang`, `msvc`, `clang-cl`),

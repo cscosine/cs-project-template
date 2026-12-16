@@ -3,10 +3,7 @@
 import tomllib
 from pathlib import Path
 
-from csorchestrator.api.project import Project, standard_profiles
-from csorchestrator.api.recipe import Recipe
-from csorchestrator.backends.github_workflow import {% if csorchestrator_version[:1] != 'v' %}FromGit, {% endif %}Triggers
-from csorchestrator.toolbox import cscmake
+from csorchestrator.api import {% if csorchestrator_version[:1] != 'v' %}FromGit, {% endif %}Project, Recipe, Triggers, cscmake
 
 VERSION = tomllib.loads((Path(__file__).parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 """The version of the release, the final one: the project's (``pyproject.toml``)."""
@@ -25,7 +22,6 @@ def create_recipe() -> Recipe:
     # the releases it builds on (p.provider), what it builds (p.repo, or p.self_repo for its own sources), what it
     # releases (publish, deployment)
     return p.recipe(
-        profiles=standard_profiles(),
         triggers=Triggers(branches=("main",)),
 {%- if csorchestrator_version[:1] != 'v' %}
         csorchestrator=FromGit("{{ csorchestrator_version }}"),

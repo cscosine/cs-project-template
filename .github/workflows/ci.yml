@@ -97,7 +97,7 @@ jobs:
         working-directory: ${{ runner.temp }}/hello
         run: |
           source .venv/bin/activate
-          csorchestrator --recipe cshelloproject_project.py generate github
+          csorchestrator generate github
           git add -A
         shell: bash
 
@@ -106,7 +106,7 @@ jobs:
         working-directory: ${{ runner.temp }}/hello
         run: |
           .\.venv\Scripts\Activate.ps1
-          csorchestrator --recipe cshelloproject_project.py generate github
+          csorchestrator generate github
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git add -A
         shell: pwsh
