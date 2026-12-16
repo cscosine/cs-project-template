@@ -27,8 +27,11 @@ CMake files), the Python hooks (they skip a repository without Python files), th
 The opt-in markers themselves (slow, git, smoke, …) are declared by a project in its own `tests/conftest.py` (see
 `template/conftest.py`).
 
-VS Code, every kind: `open-code.sh` / `open-code.ps1`, `.vscode/settings.json` (only what is the same on every OS and build) and the README
-section "Working in VS Code". `open-code` activates the venv and, for csCMake sources (`CMakeLists.txt` and
+The README of a repository gets only the commands to start: what a tool does is explained once, by the tool, and linked
+(csorchestrator: its [documentation](https://cscosine.github.io/csorchestrator/) and README; VS Code: [docs/vscode.md](docs/vscode.md)),
+so a change of csorchestrator needs no new version of the template.
+
+VS Code, every kind ([how to use it](docs/vscode.md)): `open-code.sh` / `open-code.ps1` and `.vscode/settings.json` (only what is the same on every OS and build). `open-code` activates the venv and, for csCMake sources (`CMakeLists.txt` and
 `csCMakeProjectSetup.json`), opens VS Code on a workspace file it writes in one of their csorchestrator builds (found
 from the csCMake layout): build folder, configurations, IntelliSense (clangd, or cpptools for Visual Studio / Xcode
 builds), debugger (gdb, or the Visual Studio debugger on Windows). Checked on fake builds on Linux, macOS and Windows
@@ -126,7 +129,7 @@ One owner per file. A template-owned file is never edited in a repository: chang
 |---|---|
 | Template | `setup.sh` / `setup.ps1`, `open-code.*`, `conftest.py`, `.clang-format`, `.clang-tidy`, `.vscode/settings.json`, `.vscode/extensions.json`, `.vscode/tasks.json` (a project), `.gersemirc`, `.github/` (`pull_request_template.md`, `release.yml`, `actionlint.yaml`, `workflows/checks.yml`), `CLAUDE.md`, `.claude/cscosine-rules.md`, `.claude/settings.json`, `LICENSE` |
 | Template, with a project part | `.pre-commit-config.yaml`: the project's hooks go between the `project: begin` and `project: end` markers, before the template's final check; `.github/workflows/ci.yml` of a tool: the project's own steps before the install (e.g. the system libraries its tests load) between the same markers; `.gitattributes`, `.gitignore`: the project's lines go after the `--- project ---` marker at the end |
-| Mixed | `pyproject.toml`: `[project]` and the tables after `--- project ---` (coverage, import-linter, …) are the project's; `[build-system]` and the tables between the `template` markers are the template's. `README.md` and `AGENTS.md`: the block between `<!-- cs-template:begin -->` and `<!-- cs-template:end -->` (getting started, generated files; the agents' entry point and the list of template-owned files) is the template's, the rest the project's |
+| Mixed | `pyproject.toml`: `[project]` and the tables after `--- project ---` (coverage, import-linter, …) are the project's; `[build-system]` and the tables between the `template` markers are the template's. `README.md` and `AGENTS.md`: the block between `<!-- cs-template:begin -->` and `<!-- cs-template:end -->` (getting started, VS Code; the agents' entry point and the list of template-owned files) is the template's, the rest the project's |
 | Template, created once, then the project's | With a new repository only (never added by an update): the `tests/` skeleton (`tests/<name>/test_placeholder.py`) and, for a tool, the package skeleton `src/<name>/__init__.py`; for a project, the recipe `<name>_project.py` |
 | Project | `tests/conftest.py` (when needed): its opt-in markers, its own options and fixtures |
 | Others (not the template) | csorchestrator: the generated workflow and its retry one; csCMake: `CMakePresets.json`, `csCMakeProjectSetup.json` |
