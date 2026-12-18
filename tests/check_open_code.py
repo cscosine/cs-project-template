@@ -4,9 +4,9 @@
     tests/check_open_code.py <rendered project> <scratch folder>
 
 Copies the two scripts (and the README, for its "Working in VS Code" line) into fake repositories made in the scratch
-folder: a project with its own sources (standalone csCMake layout in _csw and in a folder of another name, a venv), a library checked out by its project
-(src layout, in <workspace>/src), a fork defining its own setup, a repository without csCMake sources, an env layout
-without its variable. The builds are fake
+folder: a project with its own sources (standalone csCMake layout in _csw and in a folder of another name, a venv), a
+library checked out by its project (src layout, in <workspace>/src), a fork defining its own setup, a repository
+without csCMake sources, an env layout without its variable. The builds are fake
 CMakeCache.txt files: Ninja Multi-Config (gcc), Ninja single-config with Catch2 (clang), Visual Studio (clang-cl). A
 stub `code` first on the PATH records how VS Code would be opened. Checks the workspace files the scripts write.
 On Linux and macOS: open-code.sh (bash; bash 3.2 on macOS); on Windows: open-code.ps1 with PowerShell 7 and Windows

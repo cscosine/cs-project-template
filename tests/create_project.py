@@ -5,7 +5,8 @@
 
 Renders the template at HEAD (the commit under test, not the latest tag) with copier, then adds what a real project
 would: a Python package and its tests (tool, project), a C++ source (library), a CMakeLists.txt with a csCMake call
-(project, library), a tests/conftest.py declaring opt-in markers, and git init. The CI then runs the project's own setup script, pre-commit and pytest in it.
+(project, library), a tests/conftest.py declaring opt-in markers, and git init. The CI then runs the project's own
+setup script, pre-commit and pytest in it.
 """
 
 from __future__ import annotations
