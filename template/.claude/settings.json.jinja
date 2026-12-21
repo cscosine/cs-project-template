@@ -1,0 +1,15 @@
+{
+  "extraKnownMarketplaces": {
+    "cscosine": {
+      "source": {
+        "source": "github",
+        "repo": "cscosine/.github"
+      }
+    }
+  },
+  "enabledPlugins": {
+{%- for plugin in ["cs-org"] + claude_plugins %}
+    "{{ plugin }}@cscosine": true{{ "," if not loop.last }}
+{%- endfor %}
+  }
+}

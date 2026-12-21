@@ -1,0 +1,29 @@
+"""The recipe of {{ project_name }}: what is built and released (README.md, "Getting started")."""
+
+import tomllib
+from pathlib import Path
+
+from csorchestrator.api import {% if csorchestrator_version[:1] != 'v' %}FromGit, {% endif %}Project, Recipe, Triggers, cscmake
+
+VERSION = tomllib.loads((Path(__file__).parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+"""The version of the release, the final one: the project's (``pyproject.toml``)."""
+CSCMAKE_REF = "v1.0.0"
+
+
+def create_recipe() -> Recipe:
+    p = Project(
+        "{{ project_name }}",
+        variants=cscmake.default_variants(),
+        git="https://github.com/cscosine",
+        depth=1,
+        version=VERSION,
+    )
+    p.repo("csCMake", ref=CSCMAKE_REF)
+    # the releases it builds on (p.provider), what it builds (p.repo, or p.self_repo for its own sources), what it
+    # releases (publish, deployment)
+    return p.recipe(
+        triggers=Triggers(branches=("main",)),
+{%- if csorchestrator_version[:1] != 'v' %}
+        csorchestrator=FromGit("{{ csorchestrator_version }}"),
+{%- endif %}
+    )

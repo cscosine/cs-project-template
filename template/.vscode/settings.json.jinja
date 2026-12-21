@@ -1,0 +1,56 @@
+{
+{%- if kind != 'library' %}
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": [
+    "tests"
+  ],
+  "python.analysis.typeCheckingMode": "strict",
+  "python.analysis.autoSearchPaths": true,
+  "python.analysis.indexing": true,
+  "python.analysis.diagnosticMode": "openFilesOnly",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}{{ '/src' if kind == 'tool' else '' }}"
+  ],
+  "python.analysis.packageIndexDepths": [
+    {
+      "name": "csorchestrator",
+      "depth": 10
+    }
+  ],
+  "python.analysis.exclude": [
+    "./_csw",
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",
+    ".venv"
+  ],
+  "python.analysis.autoImportCompletions": true,
+{%- endif %}
+{%- if kind != 'tool' %}
+  "cmake.ctest.testSuiteDelimiter": " - ",
+{%- endif %}
+  "files.exclude": {
+    "**/__pycache__": true
+  },
+  "editor.formatOnSave": true,
+  "[c]": {
+    "editor.formatOnSave": false
+  },
+  "[cpp]": {
+    "editor.formatOnSave": false
+  },
+  "[cuda-cpp]": {
+    "editor.formatOnSave": false
+  }{% if kind != 'library' %},{% endif %}
+{%- if kind != 'library' %}
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "ruff.organizeImports": true,
+  "ruff.fixAll": true
+{%- endif %}
+}

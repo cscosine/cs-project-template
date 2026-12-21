@@ -1,0 +1,66 @@
+# {{ project_name }}
+
+{{ description }}
+
+<!-- cs-template:begin (this block is owned by cs-project-template: do not edit; the rest of the file is the project's) -->
+## Getting started
+{%- if kind == 'library' %}
+
+{{ project_name }} is built by the project that consumes it: no setup or build CI of its own. Formatting and checks:
+`pre-commit install` once, then `pre-commit run --all-files` (also run by `.github/workflows/checks.yml`).
+{%- else %}
+
+Requires Python 3.11 or newer, Git and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+```bash
+./setup.sh                    # Windows: .\setup.ps1
+source .venv/bin/activate     # Windows: .\.venv\Scripts\Activate.ps1
+```
+
+`setup.sh` creates `.venv`, installs the project with its development tools{% if kind == 'project' %} and csorchestrator{% endif %}, and installs the
+pre-commit hooks. It installs with uv, which is faster than pip and keeps each package once on the disk for all the
+projects. Without uv: `./setup.sh --pip` (Windows: `.\setup.ps1 -Pip`).
+{%- if kind == 'project' %}
+
+Another csorchestrator than the pinned one: `./setup.sh --csorchestrator=<tag, branch or folder of a local clone>`
+(Windows: `.\setup.ps1 -CsOrchestrator <...>`).
+
+The recipe, `{{ project_name }}_project.py`, says what is built and released. The GitHub workflow is generated from it, by a
+pre-commit hook at every commit.
+
+```bash
+csorchestrator run            # builds it here
+csorchestrator gui            # the same from a window
+```
+
+For everything else (part of a build, work on a library, change the recipe, make a release) refer to the csorchestrator
+[documentation](https://cscosine.github.io/csorchestrator/) and [README](https://github.com/cscosine/csorchestrator#readme).
+{%- endif %}
+
+Checks and tests:
+
+```bash
+pre-commit run --all-files
+pytest                        # --run-all: every test, as CI; --run=<marker>: an opt-in group (tests/conftest.py)
+```
+{%- endif %}
+
+The shared files (setup, checks, CI, agent rules) come from
+[cs-project-template](https://github.com/cscosine/cs-project-template); to bring them to its latest version, on a
+branch: `copier update --defaults`.
+
+## Working in VS Code
+{%- if kind == 'tool' %}
+
+`./open-code.sh` (Windows: `.\open-code.ps1`) opens VS Code on the repository with the venv active.
+{%- else %}
+
+```bash
+./open-code.sh [filter]       # Windows: .\open-code.ps1 [filter]
+```
+
+It opens VS Code on a build{% if kind == 'library' %} made by the project that builds {{ project_name }}{% else %} made by `csorchestrator run`{% endif %}; the filter, a part of its name (`gcc`),
+chooses among several. For the first time in a window, the tests and the debugger refer to
+[Working in VS Code](https://github.com/cscosine/cs-project-template/blob/main/docs/vscode.md).
+{%- endif %}
+<!-- cs-template:end -->

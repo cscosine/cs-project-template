@@ -1,0 +1,11 @@
+# The ruff settings of cs-project-template (its pyproject.toml, [tool.ruff]): this repository has no pyproject.toml
+line-length = 120
+target-version = "py311"
+
+[lint]
+# E, W: pycodestyle; F: pyflakes; I: import sorting; B: bugbear; UP: pyupgrade; SIM: simplifications;
+# N: PEP 8 naming; C4: comprehensions
+select = ["E", "F", "I", "B", "UP", "SIM", "N", "C4", "W"]
+
+[format]
+quote-style = "double"
